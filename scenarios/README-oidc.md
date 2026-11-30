@@ -145,6 +145,8 @@ kubectl -n oidc rollout status deployment webserver
 kubectl kustomize --enable-helm manifests/webserver-microgateway-config | kubectl apply --server-side -f -
 ```
 
+The webserver's annotated ListenerSet tells cert-manager to issue a certificate for `webserver-127-0-0-1.nip.io` using `cluster-ca-issuer`. The [Kubernetes setup](../README-k8s.md) enables [ListenerSet certificate support](https://cert-manager.io/docs/usage/gateway/#listenerset) in cert-manager. For a separately managed cert-manager, enable that support before deploying the scenario.
+
 ## Adding Entra Data to Your Deployment
 
 Integrating Entra data into your deployment is a crucial step to ensure your application is properly configured for authentication and authorization.
